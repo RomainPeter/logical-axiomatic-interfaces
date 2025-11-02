@@ -1,0 +1,9 @@
+pydantic==2.*
+sentence-transformers==2.*
+torch==2.*
+numpy==1.*
+scikit-learn==1.*
+loguru==0.7.*
+openai==1.*
+python-dotenv==1.*
+tqdm==4.66.*

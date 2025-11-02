@@ -1,0 +1,1333 @@
+[
+  {
+    "interface_id": "iface_graph_theory_basics_v1",
+    "description": "The fundamental concepts of graph theory as defined in Diestel, Chapter 1.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A set V of 'vertices'.",
+        "type": "Set<Vertex>"
+      },
+      {
+        "id": "req_2",
+        "description": "A set E of 'edges', where E is a subset of [V]^2 (unordered pairs of distinct vertices).",
+        "type": "Set<Edge>",
+        "dependencies": [
+          "req_1"
+        ]
+      },
+      {
+        "id": "req_3",
+        "description": "Incidence relation: a vertex v is incident to an edge e if v is an element of e. The two vertices incident to e are its 'ends'.",
+        "type": "Relation",
+        "dependencies": [
+          "req_1",
+          "req_2"
+        ]
+      },
+      {
+        "id": "req_4",
+        "description": "Adjacency relation: two vertices x, y are adjacent if {x,y} is an edge. Two edges are adjacent if they share an end.",
+        "type": "Relation",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "req_3"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Existence and properties of the degree of a vertex d(v), minimum degree δ(G), maximum degree Δ(G), and average degree d(G).",
+        "type": "Property<Vertex>",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "req_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Degree Sum Formula (Handshaking Lemma): Σ d(v) = 2*|E|. The number of vertices with odd degree is even.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_3",
+        "description": "Definition and properties of paths, cycles, length, distance, and connectivity.",
+        "type": "Object",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "req_3",
+          "req_4"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_4",
+        "description": "Existence of a path of length δ(G) and a cycle of length at least δ(G)+1 (if δ(G) >= 2).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition and properties of trees and forests. A connected graph with n vertices is a tree iff it has n-1 edges.",
+        "type": "Object",
+        "dependencies": [
+          "gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "Definition and characterization of bipartite graphs: absence of odd cycles.",
+        "type": "Object",
+        "dependencies": [
+          "gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_7",
+        "description": "Definition of minors and topological minors.",
+        "type": "Relation",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "Euler's Formula (for connected planar graphs): n - m + f = 2. (Requires definition of 'planar' not included in these requirements).",
+        "type": "Theorem",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_matching_v1",
+    "description": "Definitions and theorems related to matchings, coverings, and factors, based on Diestel, Chapter 2.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of a 'Matching' (M): a set of independent edges (no two edges share a vertex).",
+        "type": "Object",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of M-alternating and M-augmenting paths, and the concept of maximum matching size (ν(G)).",
+        "type": "Object",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "Definition of 'Vertex Cover': a set of vertices (U ⊆ V) such that every edge is incident to at least one vertex in U. Minimum vertex cover size (τ(G)).",
+        "type": "Object",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_4",
+        "description": "(Theorem) König's Theorem: If G is bipartite, the maximum matching size equals the minimum vertex cover size (ν(G) = τ(G)).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2",
+          "gar_3",
+          "iface_graph_theory_basics_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "(Theorem) Hall's Marriage Theorem: In a bipartite graph G=(A ∪ B, E), there exists a matching covering all vertices in A if and only if |N(S)| ≥ |S| for all S ⊆ A.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_6",
+        "description": "Definition of a 'k-factor': a k-regular spanning subgraph. A 1-factor is a 'perfect matching'.",
+        "type": "Object",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_7",
+        "description": "Definition of q(G): the number of odd components (components with an odd number of vertices) in G.",
+        "type": "Property<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) Tutte's Theorem (1-Factor Theorem): A graph G has a 1-factor if and only if q(G - S) ≤ |S| for all S ⊆ V.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6",
+          "gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "(Theorem) Petersen's Theorem: Every bridgeless 3-regular graph has a 1-factor.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6",
+          "gar_8",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_connectivity_v1",
+    "description": "Definitions and theorems related to vertex and edge connectivity, cuts, blocks, and Menger's theorem, based on Diestel, Chapter 3.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of 'vertex cut', 'k-connected' graph, and connectivity k(G) (the minimum size of a vertex cut).",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of 'edge cut', 'k-edge-connected' graph, and edge-connectivity λ(G) (the minimum size of an edge cut).",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) Whitney's Theorem (Inequality): For any non-trivial graph G, k(G) ≤ λ(G) ≤ δ(G).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_2",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "Definition of 'blocks': maximal 2-connected subgraphs. Structure of the 'block-cutvertex tree' for connected graphs.",
+        "type": "Object",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_5"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition of 'internally disjoint paths' and 'edge-disjoint paths'.",
+        "type": "Object",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Theorem) Menger's Theorem (Global Vertex Version): A graph G is k-connected if and only if it contains k internally disjoint paths between any two distinct vertices.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_5"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Theorem) Menger's Theorem (Global Edge Version): A graph G is k-edge-connected if and only if it contains k edge-disjoint paths between any two distinct vertices.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2",
+          "gar_5"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) Mader's Theorem (High Connectivity from High Average Degree): Every graph G with d(G) ≥ 4k has a (k+1)-connected minor.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "(Theorem) Tutte's Wheel Theorem (Structure of 3-connected graphs): A graph is 3-connected iff it can be obtained from a wheel graph by successively applying 'edge addition' and 'vertex splitting' operations.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_planarity_v1",
+    "description": "Properties related to planar graphs and their embeddings in the plane, based on Diestel, Chapter 4.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      },
+      {
+        "id": "req_2",
+        "description": "An embedding (drawing) of G in the Euclidean plane R^2 such that edges intersect only at their endpoints.",
+        "type": "Object<Embedding>"
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Existence of a set of faces F(G), which are the connected regions of R^2 \\ G. Exactly one face is unbounded (the outer face).",
+        "type": "Object<Set<Face>>",
+        "dependencies": [
+          "req_2"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "(Theorem) Euler's Formula: If G is connected, n - m + f = 2, where n=|V|, m=|E|, f=|F(G)|.",
+        "type": "Theorem",
+        "dependencies": [
+          "req_1",
+          "req_2",
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Corollary) Edge Bound: If n >= 3, then m <= 3n - 6.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "(Corollary) Edge Bound for Triangle-Free Graphs: If n >= 3 and G has no triangles, then m <= 2n - 4.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2",
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "(Consequence) Non-planarity: K5 and K3,3 are not planar.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_3",
+          "gar_4"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Theorem) Kuratowski's Theorem: G is planar (admits req_2) if and only if G contains neither K5 nor K3,3 as a topological minor.",
+        "type": "Theorem",
+        "dependencies": [
+          "req_1",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "Existence of a plane dual graph G* = (V*, E*) where V* corresponds to F(G) and E* corresponds to E.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "req_2",
+          "gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Property) Duality: A set of edges E' subset E forms a cycle in G if and only if the corresponding set E'* subset E* forms a bond (minimal non-empty cut) in G*.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_7",
+          "iface_graph_theory_basics_v1::gar_3",
+          "iface_graph_theory_connectivity_v1::gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_colouring_v1",
+    "description": "Definitions and theorems related to vertex and edge colourings, based on Diestel, Chapter 5.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of a 'vertex k-colouring' (partition of V into k independent sets/colour classes) and the 'chromatic number' χ(G) (minimum k for which a k-colouring exists).",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "(Bound) Basic upper bounds: χ(G) <= |G|; χ(G) <= Δ(G)+1 (via greedy algorithm).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) Brooks' Theorem: If G is connected, χ(G) <= Δ(G) unless G is a complete graph or an odd cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "Definition of 'colouring number' col(G) and relation χ(G) <= col(G) = max{δ(H) | H ⊆ G} + 1.",
+        "type": "Property<Graph>",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition of an 'edge k-colouring' (partition of E into k matchings) and the 'chromatic index' χ'(G) (minimum k for which an edge k-colouring exists).",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Theorem) König's Theorem: If G is bipartite, χ'(G) = Δ(G).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_5",
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Theorem) Vizing's Theorem: Every graph G satisfies Δ(G) <= χ'(G) <= Δ(G)+1.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_5",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_8",
+        "description": "Definition of 'clique number' ω(G) (max size of a complete subgraph) and 'independence number' α(G) (max size of an independent set). Relation χ(G) >= ω(G).",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_9",
+        "description": "Definition of a 'perfect graph': χ(H) = ω(H) for every induced subgraph H ⊆ G.",
+        "type": "Property<Graph>",
+        "dependencies": [
+          "gar_1",
+          "gar_8"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_10",
+        "description": "(Theorem) Perfect Graph Theorem (Lovász): G is perfect if and only if its complement G-bar is perfect.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_9"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "Definition of 'list colouring', k-choosability, and 'choice number' ch(G). Relation ch(G) >= χ(G).",
+        "type": "Property<Graph>",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_12",
+        "description": "Definition of 'edge list colouring' and 'list-chromatic index' ch'(G). Relation ch'(G) >= χ'(G).",
+        "type": "Property<Graph>",
+        "dependencies": [
+          "gar_5"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_13",
+        "description": "(Theorem) Galvin's Theorem: If G is bipartite, ch'(G) = χ'(G) = Δ(G).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_12",
+          "gar_6",
+          "iface_graph_theory_basics_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_14",
+        "description": "(Theorem) Five Colour Theorem: If G is planar, χ(G) <= 5.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_planarity_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_15",
+        "description": "(Theorem) Thomassen's Theorem: If G is planar, ch(G) <= 5.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_11",
+          "iface_graph_theory_planarity_v1::req_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_16",
+        "description": "(Theorem) Grötzsch's Theorem: If G is planar and triangle-free, χ(G) <= 3.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_planarity_v1::gar_6",
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_flows_v1",
+    "description": "Definitions and theorems related to circulations, network flows, group-valued flows, and k-flows, based on Diestel, Chapter 6.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A multigraph G=(V, E), assumed connected unless otherwise stated.",
+        "type": "Object<Multigraph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      },
+      {
+        "id": "req_2",
+        "description": "An abelian group H (often Z or Z_k) for flow values.",
+        "type": "Object<AbelianGroup>"
+      },
+      {
+        "id": "req_3",
+        "description": "A set of oriented edges !E derived from E.",
+        "type": "Set<OrientedEdge>",
+        "dependencies": [
+          "req_1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of a circulation f: !E -> H satisfying (F1) antisymmetry (f(e,x,y) = -f(e,y,x)) and (F2) Kirchhoff's law (f(v, V) = 0 for all v).",
+        "type": "Object<Circulation>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "(Theorem) Net flow across any cut is zero: f(X, X_complement) = 0 for all X subset V.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_3",
+        "description": "Definition of a network N=(G, s, t, c) with source s, sink t, and capacity function c: !E -> N.",
+        "type": "Object<Network>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_4",
+        "description": "Definition of a flow f in N satisfying (F1), (F2') (Kirchhoff's law except at s, t), and (F3) capacity constraints (f(!e) <= c(!e)). Total value |f| = f(s, V).",
+        "type": "Object<NetworkFlow>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_5",
+        "description": "(Theorem) Max-Flow Min-Cut Theorem (Ford & Fulkerson): The maximum total value of a flow in N equals the minimum capacity of a cut.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_3",
+          "gar_4"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_6",
+        "description": "Definition of an H-flow: a circulation f: !E -> H such that f(!e) != 0 for all !e.",
+        "type": "Object<H-Flow>",
+        "dependencies": [
+          "gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Theorem) Tutte's Flow Polynomial: The number of H-flows depends only on the order |H|.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_8",
+        "description": "Definition of a k-flow: a Z-flow f such that 0 < |f(!e)| < k for all !e. Flow number phi(G) is the minimum k.",
+        "type": "Object<k-Flow>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_9",
+        "description": "(Theorem) Tutte: G admits a k-flow iff G admits a Z_k-flow.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6",
+          "gar_8"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_10",
+        "description": "G has a 2-flow iff all degrees are even.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_8",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "A cubic graph has a 3-flow iff it is bipartite.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_8",
+          "iface_graph_theory_basics_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_12",
+        "description": "Every 4-edge-connected graph has a 4-flow.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_8",
+          "iface_graph_theory_connectivity_v1::gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_13",
+        "description": "G has a 4-flow iff G is the union of two even subgraphs.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_8",
+          "gar_10"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_14",
+        "description": "(Theorem) Tutte (Flow-Colouring Duality): For dual plane graphs G, G*, chi(G) = phi(G*).",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_colouring_v1::gar_1",
+          "gar_8",
+          "iface_graph_theory_planarity_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_15",
+        "description": "(Conjecture) Tutte's 5-Flow Conjecture: Every bridgeless multigraph has a 5-flow.",
+        "type": "Conjecture",
+        "dependencies": [
+          "gar_8"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_16",
+        "description": "(Conjecture) Tutte's 4-Flow Conjecture: Every bridgeless multigraph without a Petersen minor has a 4-flow.",
+        "type": "Conjecture",
+        "dependencies": [
+          "gar_8",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_17",
+        "description": "(Conjecture) Tutte's 3-Flow Conjecture: Every multigraph with no 1-edge or 3-edge cut has a 3-flow.",
+        "type": "Conjecture",
+        "dependencies": [
+          "gar_8",
+          "iface_graph_theory_connectivity_v1::gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_18",
+        "description": "(Theorem) Seymour's 6-Flow Theorem: Every bridgeless multigraph has a 6-flow.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_8"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_extremal_v1",
+    "description": "Theorems relating graph invariants (like edge count, min/avg degree) to the existence of subgraphs or minors, based on Diestel, Chapter 7.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of 'H-free' graph. Definition of the 'extremal number' ex(n, H): the maximum number of edges in an H-free graph on n vertices.",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of the 'Turán graph' T^{r-1}(n) (the unique (r-1)-partite graph on n vertices with the max number of edges, t^{r-1}(n)).",
+        "type": "Object<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) Turán's Theorem: ex(n, K_r) = t^{r-1}(n). The only K_r-free graph with this many edges is T^{r-1}(n).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "(Theorem) Erdős-Stone Theorem: ex(n, H) = (1 - 1/(χ(H)-1) + o(1)) * (n choose 2).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_colouring_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "(Corollary) Relation of average degree to subgraphs: If d(G) >= (1 - 1/(r-1))n, then G contains K_r.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_3",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Theorem) Existence of graphs with arbitrarily large girth g(G) and arbitrarily large chromatic number χ(G).",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3",
+          "iface_graph_theory_colouring_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Theorem) Mader's Theorem (Topological Minors): If d(G) is sufficiently large (e.g., >= 2^(r-2)), G contains a K_r topological minor (a subdivision of K_r).",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) Minor Existence: If d(G) is sufficiently large (e.g., >= c*r*sqrt(log r)), G contains a K_r minor.",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_infinite_basics_v1",
+    "description": "Fundamental concepts specific to infinite graphs, including ends and topological aspects, based on Diestel, Chapter 8.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E) which may be infinite, satisfying 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of 'locally finite': every vertex has finite degree.",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of 'ray' (one-way infinite path) and 'double ray' (two-way infinite path).",
+        "type": "Object",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) König's Infinity Lemma: Existence of a ray under certain conditions.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "Definition of 'end' (equivalence class of rays) and the set of ends Ω(G).",
+        "type": "Object<End>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition of vertex-degree and edge-degree of an end; thick and thin ends.",
+        "type": "Property<End>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Theorem) Halin: Every graph with a thick end contains the hexagonal grid H1 as a topological minor.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_5",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "Definition of the topological space |G| including vertices, edges, and ends.",
+        "type": "Object<TopologicalSpace>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) If G is connected and locally finite, |G| is a compact Hausdorff space.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "Definition of arc, circle, topological spanning tree in |G|.",
+        "type": "Object",
+        "dependencies": [
+          "gar_7"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_10",
+        "description": "(Theorem) Erdős-Menger Conjecture (Aharoni-Berger): Existence of a system of disjoint A-B paths and a separator on it, for infinite graphs.",
+        "type": "Theorem",
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "(Theorem) Infinite König's Theorem (Aharoni): Bipartite graphs have a matching M and a cover U consisting of one vertex from each edge in M.",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_matching_v1::gar_1",
+          "iface_graph_theory_matching_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_12",
+        "description": "Definition of the topological cycle space C(G).",
+        "type": "Object<VectorSpace>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_13",
+        "description": "(Theorem) Every element of C(G) is a disjoint union of circuits.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_9",
+          "gar_12"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_ramsey_v1",
+    "description": "Theorems related to monochromatic subgraphs in edge-coloured complete graphs and induced monochromatic subgraphs in arbitrary graphs, based on Diestel, Chapter 9.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), potentially edge-coloured.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      },
+      {
+        "id": "req_2",
+        "description": "An edge colouring c: E -> {1,...,k}.",
+        "type": "Function<EdgeColouring>"
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "(Theorem) Ramsey's Theorem (Finite Graph Version): For every r, there exists n such that every G=Kn contains a monochromatic Kr or Kr-bar (induced Kr).",
+        "type": "Theorem",
+        "dependencies": [
+          "req_1",
+          "req_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of Ramsey Number R(r): the least n for the assertion in gar_1.",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) Ramsey's Theorem (Infinite Set Version): If [X]k (k-subsets of infinite X) is coloured with c colours, X contains an infinite monochromatic subset Y (all k-subsets of Y have the same colour).",
+        "type": "Theorem",
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "(Theorem) Ramsey's Theorem (Finite Set Version): For all k, c, r, there exists n such that every c-colouring of [X]k for |X|=n yields a monochromatic r-subset Y.",
+        "type": "Theorem",
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition of Ramsey Number R(k, c, r): the least n for the assertion in gar_4.",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "Definition of Ramsey Number R(H): the least n such that every G=Kn contains a monochromatic H or H-bar.",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_7",
+        "description": "Definition of R(H1, H2): the least n such that every G=Kn contains H1 or H2-bar.",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) R(T, Ks) = (s-1)(t-1) + 1 for any tree T of order t.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_7",
+          "iface_graph_theory_basics_v1::gar_5"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "(Theorem) For bounded max degree Delta, R(H) <= c*|H|.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_10",
+        "description": "(Theorem) Existence of Induced Ramsey Graphs: For every H there is G such that every 2-edge-colouring of G yields a monochromatic induced copy of H.",
+        "type": "Theorem",
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "(Theorem) For every r, there is n such that every connected graph of order >= n contains Kr, K1,r or Pr induced.",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3",
+          "iface_graph_theory_basics_v1::gar_4"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_12",
+        "description": "(Theorem) For every r, there is n such that every 2-connected graph of order >= n contains Cr or TK2,r.",
+        "type": "Theorem",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3",
+          "iface_graph_theory_basics_v1::gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_hamilton_v1",
+    "description": "Definitions and sufficient conditions for the existence of Hamilton cycles and paths, based on Diestel, Chapter 10.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A graph G=(V, E), assumed to satisfy 'iface_graph_theory_basics_v1'.",
+        "type": "Object<Graph>",
+        "dependencies": [
+          "iface_graph_theory_basics_v1"
+        ]
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of 'Hamilton cycle' (a cycle containing all vertices) and 'Hamilton path' (a path containing all vertices).",
+        "type": "Object",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "(Theorem) Dirac's Theorem: If |G| >= 3 and δ(G) >= |G|/2, then G has a Hamilton cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Theorem) Chvátal-Erdős: If |G| >= 3 and α(G) <= κ(G), then G has a Hamilton cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_colouring_v1::gar_8",
+          "iface_graph_theory_connectivity_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "(Theorem) Asratian-Khachatrian: If G is connected, |G| >= 3, and d(u)+d(w) > |N(u) U N(v) U N(w)| for every induced path uvw, then G has a Hamilton cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1",
+          "iface_graph_theory_basics_v1::gar_3"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "Definition of 't-tough': for every separator S, G-S has at most |S|/t components.",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_6",
+        "description": "(Conjecture) Chvátal's Toughness Conjecture: There exists t>0 such that every t-tough graph is hamiltonian.",
+        "type": "Conjecture",
+        "dependencies": [
+          "gar_1",
+          "gar_5"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Theorem) Tutte's Theorem: Every 4-connected planar graph has a Hamilton cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_connectivity_v1::gar_1",
+          "iface_graph_theory_planarity_v1::gar_6"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) Chvátal's Theorem: Characterization of 'hamiltonian sequences' (degree sequences forcing a Hamilton cycle).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "Definition of the square G^2 of a graph G: V(G^2)=V(G), uv in E(G^2) iff d_G(u,v) <= 2.",
+        "type": "Object",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_10",
+        "description": "(Theorem) Fleischner's Theorem: If G is 2-connected, then G^2 has a Hamilton cycle.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_1",
+          "gar_9",
+          "iface_graph_theory_connectivity_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "(Conjecture) Seymour's Conjecture: If δ(G) >= k/(k+1) * |G|, then G contains the k-th power of a Hamilton cycle.",
+        "type": "Conjecture",
+        "dependencies": [
+          "gar_1",
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  },
+  {
+    "interface_id": "iface_graph_theory_random_v1",
+    "description": "The probability space G(n, p) of random graphs and typical properties, based on Diestel, Chapter 11.",
+    "requirements": [
+      {
+        "id": "req_1",
+        "description": "A set V of n vertices (often {0,...,n-1}).",
+        "type": "Set<Vertex>"
+      },
+      {
+        "id": "req_2",
+        "description": "A probability p = p(n) in [0, 1].",
+        "type": "Probability"
+      },
+      {
+        "id": "req_3",
+        "description": "Edge Assumption: Each pair {u,v} in [V]^2 forms an edge independently with probability p.",
+        "type": "Axiom"
+      }
+    ],
+    "guarantees": [
+      {
+        "id": "gar_1",
+        "description": "Definition of the probability space G(n, p) on the set of all graphs on V.",
+        "type": "Object<ProbabilitySpace>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_2",
+        "description": "Definition of 'random variable' X on G(n, p) and its 'expectation' E(X). Linearity of expectation.",
+        "type": "Object<RandomVariable>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_3",
+        "description": "(Lemma) Markov's Inequality: P[X >= a] <= E(X)/a.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_4",
+        "description": "The 'probabilistic method': Proving existence by showing positive probability.",
+        "type": "Method",
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_5",
+        "description": "(Theorem) Erdős: Existence of graphs G with g(G) > k and chi(G) > k.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_4"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_6",
+        "description": "Definition of 'almost all graphs' / 'almost surely'.",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_7",
+        "description": "(Property) Pi,j: Existence of vertices adjacent to U and non-adjacent to W.",
+        "type": "Property<Graph>",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_8",
+        "description": "(Theorem) For constant p in (0,1), almost every G has Pi,j (Lemma 11.3.2) and is k-connected (Corollary 11.3.3).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_6",
+          "gar_7"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_9",
+        "description": "Definition of 'threshold function' t(n).",
+        "type": "Definition",
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_10",
+        "description": "(Lemma) Chebyshev's Inequality: P[|X - E(X)| >= lambda] <= Var(X)/lambda^2.",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_2"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      },
+      {
+        "id": "gar_11",
+        "description": "Definition of epsilon'(H) = max{epsilon(H') | H' subset H}.",
+        "type": "Definition",
+        "dependencies": [
+          "iface_graph_theory_basics_v1::gar_1"
+        ],
+        "guarantee_nature": "AXIOMATIC"
+      },
+      {
+        "id": "gar_12",
+        "description": "(Theorem) Threshold function for containing H as a subgraph is n^(-1/epsilon'(H)).",
+        "type": "Theorem",
+        "dependencies": [
+          "gar_9",
+          "gar_10",
+          "gar_11"
+        ],
+        "guarantee_nature": "PROPOSITIONAL"
+      }
+    ]
+  }
+]
